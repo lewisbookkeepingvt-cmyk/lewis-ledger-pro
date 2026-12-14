@@ -794,7 +794,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Vendor Name</label>
-            <input type="text" id="billVendor" required placeholder="e.g., Dexter Electric LLC" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            <input type="text" id="billVendor" required placeholder="e.g., Sparkline Electrical LLC" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Bill Reference #</label>
@@ -1040,7 +1040,7 @@
       <form id="newClientForm" onsubmit="submitNewClient(event)" class="space-y-4 mt-4 text-xs">
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Business Legal Name</label>
-          <input type="text" id="newClientName" required placeholder="e.g., Hyline Painting LLC" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          <input type="text" id="newClientName" required placeholder="e.g., Coatworks Painting LLC" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -1198,19 +1198,19 @@
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'lewis_ledger_pro_v1';
+    const STORAGE_KEY = 'lewis_ledger_pro_v2';
 
     // Standard Chart of Accounts shared across small business clients
     function getDefaultChartOfAccounts() {
       return [
-        { code: '1010', name: 'Northfield Savings Operating Checking', type: 'Asset', detail: 'Bank • Operating Checking' },
-        { code: '1020', name: 'Northfield Savings Business Savings', type: 'Asset', detail: 'Bank • Reserve Savings' },
+        { code: '1010', name: 'Community First Operating Checking', type: 'Asset', detail: 'Bank • Operating Checking' },
+        { code: '1020', name: 'Community First Business Savings', type: 'Asset', detail: 'Bank • Reserve Savings' },
         { code: '1100', name: 'Accounts Receivable (AR)', type: 'Asset', detail: 'Current Asset • Customer Receivables' },
         { code: '1200', name: 'Inventory & Raw Materials Asset', type: 'Asset', detail: 'Current Asset • Inventory' },
         { code: '1500', name: 'Tools, Machinery & Shop Equipment', type: 'Asset', detail: 'Fixed Asset • Sec 179 / Depreciable' },
         { code: '2010', name: 'Accounts Payable (AP)', type: 'Liability', detail: 'Current Liability • Vendor Bills' },
         { code: '2100', name: 'Business Credit Card Payable', type: 'Liability', detail: 'Credit Card • Short-Term Liability' },
-        { code: '2200', name: 'VT Sales & Use Tax Payable', type: 'Liability', detail: 'Current Liability • Trust Tax' },
+        { code: '2200', name: 'State Sales & Use Tax Payable', type: 'Liability', detail: 'Current Liability • Trust Tax' },
         { code: '3010', name: 'Owner Capital & Opening Equity', type: 'Equity', detail: 'Equity • Partner Contributions' },
         { code: '3020', name: 'Owner Draws & Distributions', type: 'Equity', detail: 'Equity • Owner Draw' },
         { code: '3900', name: 'Retained Earnings', type: 'Equity', detail: 'Equity • Prior Period Retained' },
@@ -1229,74 +1229,74 @@
 
     function buildInitialData() {
       return {
-        activeClientId: 'studio-a',
+        activeClientId: 'maple-pine',
         activeTab: 'dashboard',
         accountingBasis: 'Accrual',
         salesBillsSubtab: 'invoices',
         reportSubtab: 'pnl',
         clients: {
-          'studio-a': {
-            id: 'studio-a',
-            name: 'Studio A Jewelry',
-            owner: 'Anna Houle (DCA Diamond Certified)',
-            industry: 'Retail & Custom Jewelry • Vermont',
-            tier: 'Growth ($450/mo • Onboarded Oct 2026)',
+          'maple-pine': {
+            id: 'maple-pine',
+            name: 'Maple & Pine Artisan Studio (Demo)',
+            owner: 'Clara Bennett • (555) 012-3401',
+            industry: 'Retail & Custom Artisan Goods • Sample Co.',
+            tier: 'Growth ($450/mo • Demo Books)',
             coa: getDefaultChartOfAccounts(),
             bankRules: [
-              { id: 'r1', keyword: 'Rio Grande', accountCode: '5010' },
-              { id: 'r2', keyword: 'Green Mountain Power', accountCode: '6400' },
+              { id: 'r1', keyword: 'Summit Metalworks', accountCode: '5010' },
+              { id: 'r2', keyword: 'Valley Power', accountCode: '6400' },
               { id: 'r3', keyword: 'Square POS', accountCode: '4010' },
-              { id: 'r4', keyword: 'Lewis Bookkeeping', accountCode: '6500' }
+              { id: 'r4', keyword: 'Advisory Retainer', accountCode: '6500' }
             ],
             journals: [
               {
                 id: 'JE-1001', date: '2026-09-01', ref: 'OPEN-2026', source: 'Manual Journal',
-                memo: 'Opening balance setup in Northfield Savings Bank (#4412 & #4419)',
+                memo: 'Opening balance setup in Community First Bank (#0012 & #0019)',
                 lines: [
                   { accountCode: '1010', description: 'Opening Operating Checking', debit: 24800.00, credit: 0 },
                   { accountCode: '1020', description: 'Opening Reserve Savings', debit: 12000.00, credit: 0 },
-                  { accountCode: '1200', description: 'Precious metals & diamond inventory', debit: 18500.00, credit: 0 },
+                  { accountCode: '1200', description: 'Artisan craft & studio raw inventory', debit: 18500.00, credit: 0 },
                   { accountCode: '3010', description: 'Owner opening equity', debit: 0, credit: 55300.00 }
                 ]
               },
               {
                 id: 'JE-1002', date: '2026-10-05', ref: 'REC-101', source: 'Bank Rec',
-                memo: 'Rio Grande Jewelry Supply — 14k gold casting grain & settings',
+                memo: 'Summit Metalworks Supply — Casting supplies & studio settings',
                 lines: [
-                  { accountCode: '5010', description: 'Gold & gemstone stock', debit: 3420.00, credit: 0 },
-                  { accountCode: '1010', description: 'NSB Operating Checking', debit: 0, credit: 3420.00 }
+                  { accountCode: '5010', description: 'Studio materials stock', debit: 3420.00, credit: 0 },
+                  { accountCode: '1010', description: 'Operating Checking', debit: 0, credit: 3420.00 }
                 ]
               },
               {
                 id: 'JE-1003', date: '2026-10-14', ref: 'INV-201', source: 'Invoice',
-                memo: 'Custom Platinum Sapphire Engagement Ring (Collected)',
+                memo: 'Custom Heirloom Commission Order (Collected)',
                 lines: [
-                  { accountCode: '1010', description: 'Deposit to NSB Checking', debit: 6850.00, credit: 0 },
-                  { accountCode: '4020', description: 'Custom Jewelry Commission', debit: 0, credit: 6850.00 }
+                  { accountCode: '1010', description: 'Deposit to Operating Checking', debit: 6850.00, credit: 0 },
+                  { accountCode: '4020', description: 'Custom Studio Commission', debit: 0, credit: 6850.00 }
                 ]
               },
               {
                 id: 'JE-1004', date: '2026-10-22', ref: 'REC-104', source: 'Bank Rec',
-                memo: 'Lewis Bookkeeping of Vermont LLC — Monthly Retainer',
+                memo: 'Monthly Bookkeeping Advisory Retainer',
                 lines: [
                   { accountCode: '6500', description: 'Monthly Bookkeeping Service', debit: 450.00, credit: 0 },
-                  { accountCode: '1010', description: 'NSB Operating Checking', debit: 0, credit: 450.00 }
+                  { accountCode: '1010', description: 'Operating Checking', debit: 0, credit: 450.00 }
                 ]
               },
               {
                 id: 'JE-1005', date: '2026-11-03', ref: 'INV-202', source: 'Invoice',
                 memo: 'Holiday Artisan Showcase Wholesale Order (Invoice #INV-202)',
                 lines: [
-                  { accountCode: '1100', description: 'AR — Stowe Boutique Collective', debit: 4200.00, credit: 0 },
-                  { accountCode: '4010', description: 'Wholesale Jewelry Revenue', debit: 0, credit: 4200.00 }
+                  { accountCode: '1100', description: 'AR — Valley Craft Collective', debit: 4200.00, credit: 0 },
+                  { accountCode: '4010', description: 'Wholesale Studio Revenue', debit: 0, credit: 4200.00 }
                 ]
               },
               {
                 id: 'JE-1006', date: '2026-11-06', ref: 'BILL-401', source: 'Bill',
-                memo: 'Stuller Inc. — Certified Diamond Melee Parcel (Bill #BILL-401)',
+                memo: 'Facet Wholesale Co. — Studio Gemstone & Hardware Parcel (Bill #BILL-401)',
                 lines: [
-                  { accountCode: '5010', description: 'Diamond parcel COGS', debit: 1950.00, credit: 0 },
-                  { accountCode: '2010', description: 'Accounts Payable — Stuller Inc.', debit: 0, credit: 1950.00 }
+                  { accountCode: '5010', description: 'Wholesale materials COGS', debit: 1950.00, credit: 0 },
+                  { accountCode: '2010', description: 'Accounts Payable — Facet Wholesale Co.', debit: 0, credit: 1950.00 }
                 ]
               }
             ],
@@ -1306,300 +1306,300 @@
                 amount: 3180.00, type: 'received', status: 'unreconciled', suggestedAccount: '4010'
               },
               {
-                id: 'BF-902', bankCode: '1010', date: '2026-11-11', payee: 'Rio Grande Jewelry Supply #8831',
+                id: 'BF-902', bankCode: '1010', date: '2026-11-11', payee: 'Summit Metalworks Supply #8831',
                 amount: 1125.40, type: 'spent', status: 'unreconciled', suggestedAccount: '5010'
               },
               {
-                id: 'BF-903', bankCode: '1010', date: '2026-11-11', payee: 'Green Mountain Power — Studio Electric',
+                id: 'BF-903', bankCode: '1010', date: '2026-11-11', payee: 'Valley Power Utility — Studio Electric',
                 amount: 168.75, type: 'spent', status: 'unreconciled', suggestedAccount: '6400'
               },
               {
-                id: 'BF-904', bankCode: '1010', date: '2026-11-12', payee: 'Stowe Boutique Collective ACH Wire',
+                id: 'BF-904', bankCode: '1010', date: '2026-11-12', payee: 'Valley Craft Collective ACH Wire',
                 amount: 4200.00, type: 'received', status: 'unreconciled', suggestedAccount: '1100', matchedInvoiceId: 'INV-202'
               }
             ],
             invoices: [
               {
-                id: 'INV-201', customer: 'Private Client — M. Vance', date: '2026-10-14', due: '2026-10-28',
-                accountCode: '4020', memo: 'Custom Platinum Sapphire Ring', amount: 6850.00, status: 'Paid'
+                id: 'INV-201', customer: 'Private Client — M. Avery', date: '2026-10-14', due: '2026-10-28',
+                accountCode: '4020', memo: 'Custom Heirloom Commission Piece', amount: 6850.00, status: 'Paid'
               },
               {
-                id: 'INV-202', customer: 'Stowe Boutique Collective', date: '2026-11-03', due: '2026-11-18',
+                id: 'INV-202', customer: 'Valley Craft Collective', date: '2026-11-03', due: '2026-11-18',
                 accountCode: '4010', memo: 'Holiday Artisan Showcase Order', amount: 4200.00, status: 'Open'
               },
               {
-                id: 'INV-203', customer: 'Montpelier Gallery Guild', date: '2026-10-20', due: '2026-11-05',
-                accountCode: '4010', memo: 'Gold Vermeil Pendant Capsule', amount: 1650.00, status: 'Overdue'
+                id: 'INV-203', customer: 'Oakridge Gallery Guild', date: '2026-10-20', due: '2026-11-05',
+                accountCode: '4010', memo: 'Autumn Capsule Collection Wholesale', amount: 1650.00, status: 'Overdue'
               }
             ],
             bills: [
               {
-                id: 'BILL-401', vendor: 'Stuller Inc.', date: '2026-11-06', due: '2026-11-20',
-                accountCode: '5010', memo: 'Certified Diamond Melee Parcel', amount: 1950.00, status: 'Unpaid', is1099: false, w9Status: 'Corporate (Exempt)'
+                id: 'BILL-401', vendor: 'Facet Wholesale Co.', date: '2026-11-06', due: '2026-11-20',
+                accountCode: '5010', memo: 'Wholesale studio material parcel', amount: 1950.00, status: 'Unpaid', is1099: false, w9Status: 'Corporate (Exempt)'
               },
               {
-                id: 'BILL-402', vendor: 'Northern Bench Engraving (Independent)', date: '2026-10-28', due: '2026-11-15',
+                id: 'BILL-402', vendor: 'Pinehurst Bench Engraving (Independent)', date: '2026-10-28', due: '2026-11-15',
                 accountCode: '5020', memo: 'Hand-engraving subcontract work (8 pieces)', amount: 780.00, status: 'Unpaid', is1099: true, w9Status: 'W-9 Verified on File'
               }
             ],
             receipts: [
               {
-                id: 'DOC-501', vendor: 'Jewelers Mutual Insurance', date: '2026-11-09', amount: 340.00,
-                accountCode: '6300', confidence: '99%', fileName: 'jewelers_mutual_nov2026.pdf', status: 'Ready for Review',
-                notes: 'Extracted policy #JM-88412 • Block coverage renewal'
+                id: 'DOC-501', vendor: 'ShieldGuard Business Insurance', date: '2026-11-09', amount: 340.00,
+                accountCode: '6300', confidence: '99%', fileName: 'shieldguard_policy_nov2026.pdf', status: 'Ready for Review',
+                notes: 'Extracted policy #SG-88412 • Studio coverage renewal'
               },
               {
-                id: 'DOC-502', vendor: 'USPS — Chelsea / Orange Post Office', date: '2026-11-10', amount: 94.60,
-                accountCode: '5010', confidence: '98%', fileName: 'usps_registered_mail_receipt.jpg', status: 'Ready for Review',
-                notes: 'Insured Registered Mail shipping for custom ring'
+                id: 'DOC-502', vendor: 'Regional Parcel & Post Center', date: '2026-11-10', amount: 94.60,
+                accountCode: '5010', confidence: '98%', fileName: 'insured_parcel_receipt.jpg', status: 'Ready for Review',
+                notes: 'Insured priority shipping for custom client order'
               }
             ],
             closeChecklist: [
-              { id: 'c1', task: 'Reconcile Northfield Savings Operating Checking (#4412) to monthly statement', done: true },
+              { id: 'c1', task: 'Reconcile Community First Operating Checking (#0012) to monthly statement', done: true },
               { id: 'c2', task: 'Verify Square POS clearing deposits match gross sales less merchant fees', done: true },
-              { id: 'c3', task: 'Review Precious Metals & Gemstone Inventory adjustments (Account 1200)', done: false },
-              { id: 'c4', task: 'Confirm W-9 on file for Northern Bench Engraving ($780 YTD > $600 1099 threshold)', done: true },
-              { id: 'c5', task: 'Verify VT Sales & Use Tax Payable liability before monthly filing', done: false }
+              { id: 'c3', task: 'Review Raw Materials & Studio Inventory adjustments (Account 1200)', done: false },
+              { id: 'c4', task: 'Confirm W-9 on file for Pinehurst Bench Engraving ($780 YTD > $600 1099 threshold)', done: true },
+              { id: 'c5', task: 'Verify State Sales & Use Tax Payable liability before monthly filing', done: false }
             ]
           },
 
-          'knapp-construction': {
-            id: 'knapp-construction',
-            name: 'Knapp Construction LLC',
-            owner: 'Brook Knapp • (802) 272-6201',
-            industry: 'Trade Contractor & Residential Remodeling • Vermont',
-            tier: 'Plus ($950/mo • Job Costing & 1099 Compliance)',
+          'timberline-builders': {
+            id: 'timberline-builders',
+            name: 'Timberline Builders LLC (Demo)',
+            owner: 'Jordan Ellis • (555) 014-2890',
+            industry: 'Trade Contractor & Residential Remodeling • Sample Co.',
+            tier: 'Plus ($950/mo • Job Costing & 1099 Demo)',
             coa: getDefaultChartOfAccounts(),
             bankRules: [
-              { id: 'kr1', keyword: 'rk Miles', accountCode: '5010' },
-              { id: 'kr2', keyword: 'Dexter Electric', accountCode: '5020' },
-              { id: 'kr3', keyword: 'Irving Oil', accountCode: '6600' }
+              { id: 'kr1', keyword: 'Cedar Ridge Lumber', accountCode: '5010' },
+              { id: 'kr2', keyword: 'Sparkline Electrical', accountCode: '5020' },
+              { id: 'kr3', keyword: 'Valley Fleet Fuel', accountCode: '6600' }
             ],
             journals: [
               {
                 id: 'JE-2001', date: '2026-09-01', ref: 'OPEN-2026', source: 'Manual Journal',
-                memo: 'Opening balances — Knapp Construction NSB Checking #8821 & Equipment',
+                memo: 'Opening balances — Timberline Builders Checking #0021 & Equipment',
                 lines: [
-                  { accountCode: '1010', description: 'NSB Operating Checking #8821', debit: 42500.00, credit: 0 },
+                  { accountCode: '1010', description: 'Operating Checking #0021', debit: 42500.00, credit: 0 },
                   { accountCode: '1500', description: 'Excavator, Trailers & Framing Rigs', debit: 68000.00, credit: 0 },
                   { accountCode: '3010', description: 'Owner Equity', debit: 0, credit: 110500.00 }
                 ]
               },
               {
                 id: 'JE-2002', date: '2026-10-12', ref: 'INV-801', source: 'Invoice',
-                memo: 'Barre Timber Frame Addition — Draw #1Collected',
+                memo: 'Birchwood Timber Frame Addition — Draw #1 Collected',
                 lines: [
-                  { accountCode: '1010', description: 'NSB Operating Checking', debit: 28500.00, credit: 0 },
+                  { accountCode: '1010', description: 'Operating Checking', debit: 28500.00, credit: 0 },
                   { accountCode: '4010', description: 'Construction Contract Revenue', debit: 0, credit: 28500.00 }
                 ]
               },
               {
                 id: 'JE-2003', date: '2026-10-19', ref: 'REC-301', source: 'Bank Rec',
-                memo: 'rk Miles Lumber & Building Supply — Framing Package',
+                memo: 'Cedar Ridge Lumber & Building Supply — Framing Package',
                 lines: [
                   { accountCode: '5010', description: 'Lumber & Truss Job Materials', debit: 11400.00, credit: 0 },
-                  { accountCode: '1010', description: 'NSB Operating Checking', debit: 0, credit: 11400.00 }
+                  { accountCode: '1010', description: 'Operating Checking', debit: 0, credit: 11400.00 }
                 ]
               },
               {
                 id: 'JE-2004', date: '2026-11-04', ref: 'INV-802', source: 'Invoice',
-                memo: 'Orange Farmhouse Kitchen Remodel — Progress Draw #2',
+                memo: 'Meadowbrook Farmhouse Kitchen Remodel — Progress Draw #2',
                 lines: [
-                  { accountCode: '1100', description: 'AR — Farmhouse Remodel Client', debit: 16400.00, credit: 0 },
+                  { accountCode: '1100', description: 'AR — Meadowbrook Remodel Client', debit: 16400.00, credit: 0 },
                   { accountCode: '4010', description: 'Construction Contract Revenue', debit: 0, credit: 16400.00 }
                 ]
               },
               {
                 id: 'JE-2005', date: '2026-11-07', ref: 'BILL-701', source: 'Bill',
-                memo: 'Dexter Electric — Rough-In Electrical Subcontract',
+                memo: 'Sparkline Electrical LLC — Rough-In Electrical Subcontract',
                 lines: [
                   { accountCode: '5020', description: '1099 Subcontractor Labor', debit: 4800.00, credit: 0 },
-                  { accountCode: '2010', description: 'AP — Dexter Electric', debit: 0, credit: 4800.00 }
+                  { accountCode: '2010', description: 'AP — Sparkline Electrical LLC', debit: 0, credit: 4800.00 }
                 ]
               }
             ],
             bankFeed: [
               {
-                id: 'BF-701', bankCode: '1010', date: '2026-11-10', payee: 'rk Miles Montpelier — Cedar Siding & Fasteners',
+                id: 'BF-701', bankCode: '1010', date: '2026-11-10', payee: 'Cedar Ridge Lumber — Cedar Siding & Fasteners',
                 amount: 3640.00, type: 'spent', status: 'unreconciled', suggestedAccount: '5010'
               },
               {
-                id: 'BF-702', bankCode: '1010', date: '2026-11-11', payee: 'Irving Oil Fleet Diesel — Truck & Excavator Fuel',
+                id: 'BF-702', bankCode: '1010', date: '2026-11-11', payee: 'Valley Fleet Fuel — Truck & Excavator Diesel',
                 amount: 412.80, type: 'spent', status: 'unreconciled', suggestedAccount: '6600'
               },
               {
-                id: 'BF-703', bankCode: '1010', date: '2026-11-12', payee: 'Orange Farmhouse Remodel Client Check #1094',
+                id: 'BF-703', bankCode: '1010', date: '2026-11-12', payee: 'Meadowbrook Farmhouse Remodel Client Check #1094',
                 amount: 16400.00, type: 'received', status: 'unreconciled', suggestedAccount: '1100', matchedInvoiceId: 'INV-802'
               }
             ],
             invoices: [
               {
-                id: 'INV-801', customer: 'Barre Timber Frame Project', date: '2026-10-12', due: '2026-10-26',
+                id: 'INV-801', customer: 'Birchwood Timber Frame Project', date: '2026-10-12', due: '2026-10-26',
                 accountCode: '4010', memo: 'Progress Draw #1 — Foundation & Framing', amount: 28500.00, status: 'Paid'
               },
               {
-                id: 'INV-802', customer: 'Orange Farmhouse Remodel', date: '2026-11-04', due: '2026-11-19',
+                id: 'INV-802', customer: 'Meadowbrook Farmhouse Remodel', date: '2026-11-04', due: '2026-11-19',
                 accountCode: '4010', memo: 'Progress Draw #2 — Cabinetry & Rough-In', amount: 16400.00, status: 'Open'
               }
             ],
             bills: [
               {
-                id: 'BILL-701', vendor: 'Dexter Electric', date: '2026-11-07', due: '2026-11-21',
+                id: 'BILL-701', vendor: 'Sparkline Electrical LLC', date: '2026-11-07', due: '2026-11-21',
                 accountCode: '5020', memo: 'Rough-in electrical wiring subcontract', amount: 4800.00, status: 'Unpaid', is1099: true, w9Status: 'W-9 Verified on File'
               },
               {
-                id: 'BILL-702', vendor: 'Hyline Painting', date: '2026-11-08', due: '2026-11-22',
+                id: 'BILL-702', vendor: 'Coatworks Painting Co.', date: '2026-11-08', due: '2026-11-22',
                 accountCode: '5020', memo: 'Exterior primer & trim coating subcontract', amount: 3250.00, status: 'Unpaid', is1099: true, w9Status: 'Missing W-9 — Request Sent'
               }
             ],
             receipts: [
               {
-                id: 'DOC-701', vendor: 'Home Depot Pro Desk #4102', date: '2026-11-11', amount: 628.90,
-                accountCode: '5010', confidence: '97%', fileName: 'homedepot_pro_drywall_receipt.jpg', status: 'Ready for Review',
-                notes: 'Job Tag: Orange Farmhouse Remodel • Drywall & joint compound'
+                id: 'DOC-701', vendor: 'ProBuild Supply Desk #4102', date: '2026-11-11', amount: 628.90,
+                accountCode: '5010', confidence: '97%', fileName: 'probuild_drywall_receipt.jpg', status: 'Ready for Review',
+                notes: 'Job Tag: Meadowbrook Remodel • Drywall & joint compound'
               }
             ],
             closeChecklist: [
-              { id: 'kc1', task: 'Reconcile NSB Operating Checking (#8821) and Equipment Card (#3014)', done: true },
+              { id: 'kc1', task: 'Reconcile Operating Checking (#0021) and Equipment Card (#0014)', done: true },
               { id: 'kc2', task: 'Match Progress Draws to Job Costing COGS by active project', done: true },
-              { id: 'kc3', task: 'Collect missing W-9 from Hyline Painting prior to releasing check ($3,250 YTD)', done: false },
+              { id: 'kc3', task: 'Collect missing W-9 from Coatworks Painting Co. prior to releasing check ($3,250 YTD)', done: false },
               { id: 'kc4', task: 'Verify Workers Comp & General Liability audit payroll/subcontractor split', done: false }
             ]
           },
 
-          'chicken-wiggle': {
-            id: 'chicken-wiggle',
-            name: 'Chicken Wiggle Farm',
-            owner: 'Steve Thomas • (802) 685-2203',
-            industry: 'Agriculture, Eggs & Pasture-Raised Poultry • Vermont',
-            tier: 'Core ($250/mo • Schedule F / Ag Bookkeeping)',
+          'sunmeadow-farm': {
+            id: 'sunmeadow-farm',
+            name: 'Sunmeadow Pastures Farm (Demo)',
+            owner: 'Samira Patel • (555) 019-4412',
+            industry: 'Agriculture, Eggs & Pasture-Raised Poultry • Sample Co.',
+            tier: 'Core ($250/mo • Schedule F / Ag Demo)',
             coa: getDefaultChartOfAccounts(),
             bankRules: [
-              { id: 'cw1', keyword: 'Morrison Feed', accountCode: '5010' },
+              { id: 'cw1', keyword: 'Greenfield Grain', accountCode: '5010' },
               { id: 'cw2', keyword: 'Farmers Market', accountCode: '4010' }
             ],
             journals: [
               {
                 id: 'JE-3001', date: '2026-09-01', ref: 'OPEN-2026', source: 'Manual Journal',
-                memo: 'Opening farm balance — NSB Checking #5109 & Coop Equipment',
+                memo: 'Opening farm balance — Checking #0051 & Coop Equipment',
                 lines: [
-                  { accountCode: '1010', description: 'NSB Farm Checking #5109', debit: 14200.00, credit: 0 },
+                  { accountCode: '1010', description: 'Farm Checking #0051', debit: 14200.00, credit: 0 },
                   { accountCode: '1500', description: 'Mobile Coops, Fencing & Egg Washer', debit: 19500.00, credit: 0 },
                   { accountCode: '3010', description: 'Farm Owner Equity', debit: 0, credit: 33700.00 }
                 ]
               },
               {
                 id: 'JE-3002', date: '2026-10-18', ref: 'REC-401', source: 'Bank Rec',
-                memo: 'Morrison Custom Feeds — Organic Layer Mash Bulk Delivery',
+                memo: 'Greenfield Grain & Feed Mill — Organic Layer Mash Bulk Delivery',
                 lines: [
                   { accountCode: '5010', description: 'Organic Grain & Feed COGS', debit: 2150.00, credit: 0 },
-                  { accountCode: '1010', description: 'NSB Farm Checking', debit: 0, credit: 2150.00 }
+                  { accountCode: '1010', description: 'Farm Checking', debit: 0, credit: 2150.00 }
                 ]
               },
               {
                 id: 'JE-3003', date: '2026-10-25', ref: 'INV-901', source: 'Invoice',
-                memo: 'Central VT Co-op & Farmstand Wholesale Egg Deliveries',
+                memo: 'Hillside Food Co-op & Farmstand Wholesale Egg Deliveries',
                 lines: [
-                  { accountCode: '1010', description: 'NSB Farm Checking', debit: 5480.00, credit: 0 },
+                  { accountCode: '1010', description: 'Farm Checking', debit: 5480.00, credit: 0 },
                   { accountCode: '4010', description: 'Farm Produce & Egg Sales', debit: 0, credit: 5480.00 }
                 ]
               }
             ],
             bankFeed: [
               {
-                id: 'BF-801', bankCode: '1010', date: '2026-11-10', payee: 'Morrison Feed Mill — Winter Layer Ration',
+                id: 'BF-801', bankCode: '1010', date: '2026-11-10', payee: 'Greenfield Grain Mill — Winter Layer Ration',
                 amount: 1490.00, type: 'spent', status: 'unreconciled', suggestedAccount: '5010'
               },
               {
-                id: 'BF-802', bankCode: '1010', date: '2026-11-11', payee: 'Farmers Market Farmstand Cash & Venmo Batch',
+                id: 'BF-802', bankCode: '1010', date: '2026-11-11', payee: 'Farmers Market Farmstand Cash & Mobile Batch',
                 amount: 1840.00, type: 'received', status: 'unreconciled', suggestedAccount: '4010'
               }
             ],
             invoices: [
               {
-                id: 'INV-901', customer: 'Central VT Food Co-op', date: '2026-10-25', due: '2026-11-08',
+                id: 'INV-901', customer: 'Hillside Food Co-op', date: '2026-10-25', due: '2026-11-08',
                 accountCode: '4010', memo: 'Pasture-Raised Eggs Wholesale (October)', amount: 5480.00, status: 'Paid'
               }
             ],
             bills: [],
             receipts: [],
             closeChecklist: [
-              { id: 'cw-c1', task: 'Reconcile NSB Farm Checking (#5109)', done: true },
+              { id: 'cw-c1', task: 'Reconcile Farm Operating Checking (#0051)', done: true },
               { id: 'cw-c2', task: 'Segregate Schedule F feed & seed purchases from personal farmstead utilities', done: false }
             ]
           },
 
-          'lewis-practice': {
-            id: 'lewis-practice',
-            name: 'Lewis Bookkeeping of Vermont LLC',
-            owner: 'Kevin Lewis • Orange, VT • (859) 314-6603',
-            industry: 'Bookkeeping, Cleanup & Financial Organization Practice',
-            tier: 'Internal Practice Books (NSB #7001)',
+          'demo-practice': {
+            id: 'demo-practice',
+            name: 'Green Valley Advisory LLC (Demo)',
+            owner: 'Alex Morgan • Sample Practice • (555) 010-7700',
+            industry: 'Bookkeeping, Cleanup & Financial Organization • Sample Co.',
+            tier: 'Internal Practice Books (Demo)',
             coa: getDefaultChartOfAccounts(),
             bankRules: [
-              { id: 'lp1', keyword: 'Netlify', accountCode: '6200' },
-              { id: 'lp2', keyword: 'Calendly', accountCode: '6200' }
+              { id: 'lp1', keyword: 'CloudHost', accountCode: '6200' },
+              { id: 'lp2', keyword: 'SchedulePro', accountCode: '6200' }
             ],
             journals: [
               {
-                id: 'JE-4001', date: '2026-10-07', ref: 'OPEN-NSB', source: 'Manual Journal',
-                memo: 'Established business banking accounts at Northfield Savings Bank (Oct 7, 2026)',
+                id: 'JE-4001', date: '2026-10-07', ref: 'OPEN-BANK', source: 'Manual Journal',
+                memo: 'Established business banking accounts at Community First Bank',
                 lines: [
-                  { accountCode: '1010', description: 'NSB Operating Checking #7001', debit: 8500.00, credit: 0 },
-                  { accountCode: '1020', description: 'NSB Tax & Reserve Savings #7002', debit: 3500.00, credit: 0 },
-                  { accountCode: '3010', description: 'Founder Capital Contribution (Kevin Lewis)', debit: 0, credit: 12000.00 }
+                  { accountCode: '1010', description: 'Operating Checking #0071', debit: 8500.00, credit: 0 },
+                  { accountCode: '1020', description: 'Tax & Reserve Savings #0072', debit: 3500.00, credit: 0 },
+                  { accountCode: '3010', description: 'Founder Capital Contribution', debit: 0, credit: 12000.00 }
                 ]
               },
               {
                 id: 'JE-4002', date: '2026-10-22', ref: 'INV-L101', source: 'Invoice',
-                memo: 'Studio A Jewelry (Anna Houle) — October Monthly Bookkeeping Retainer',
+                memo: 'Maple & Pine Artisan Studio — October Monthly Bookkeeping Retainer',
                 lines: [
-                  { accountCode: '1010', description: 'NSB Operating Checking', debit: 450.00, credit: 0 },
+                  { accountCode: '1010', description: 'Operating Checking', debit: 450.00, credit: 0 },
                   { accountCode: '4010', description: 'Monthly Bookkeeping Retainer Income', debit: 0, credit: 450.00 }
                 ]
               },
               {
                 id: 'JE-4003', date: '2026-11-01', ref: 'INV-L102', source: 'Invoice',
-                memo: 'Carl Haasper CPA — B2B Subcontract Bookkeeping (18 hrs @ $80/hr)',
+                memo: 'Apex CPA Partners — B2B Subcontract Bookkeeping (18 hrs @ $80/hr)',
                 lines: [
-                  { accountCode: '1100', description: 'AR — Carl Haasper B2B Subcontracting', debit: 1440.00, credit: 0 },
+                  { accountCode: '1100', description: 'AR — Apex CPA Partners B2B Subcontracting', debit: 1440.00, credit: 0 },
                   { accountCode: '4020', description: 'B2B Subcontractor Bookkeeping Revenue', debit: 0, credit: 1440.00 }
                 ]
               },
               {
                 id: 'JE-4004', date: '2026-11-04', ref: 'REC-L201', source: 'Bank Rec',
-                memo: 'Calendly, WordPress Rank Math & Cloud Software Subscriptions',
+                memo: 'SchedulePro & Cloud Accounting Software Subscriptions',
                 lines: [
                   { accountCode: '6200', description: 'Practice Tech Stack Subscriptions', debit: 145.00, credit: 0 },
-                  { accountCode: '1010', description: 'NSB Operating Checking', debit: 0, credit: 145.00 }
+                  { accountCode: '1010', description: 'Operating Checking', debit: 0, credit: 145.00 }
                 ]
               }
             ],
             bankFeed: [
               {
-                id: 'BF-L01', bankCode: '1010', date: '2026-11-11', payee: 'Knapp Construction LLC — Onboarding & Monthly Retainer',
+                id: 'BF-L01', bankCode: '1010', date: '2026-11-11', payee: 'Timberline Builders LLC — Onboarding & Monthly Retainer',
                 amount: 950.00, type: 'received', status: 'unreconciled', suggestedAccount: '4010'
               },
               {
-                id: 'BF-L02', bankCode: '1010', date: '2026-11-12', payee: 'Queen City BNI / Central VT Networking Event Dues',
+                id: 'BF-L02', bankCode: '1010', date: '2026-11-12', payee: 'Regional Chamber Networking Event Dues',
                 amount: 65.00, type: 'spent', status: 'unreconciled', suggestedAccount: '6100'
               }
             ],
             invoices: [
               {
-                id: 'INV-L101', customer: 'Studio A Jewelry (Anna Houle)', date: '2026-10-22', due: '2026-11-01',
+                id: 'INV-L101', customer: 'Maple & Pine Artisan Studio (Demo)', date: '2026-10-22', due: '2026-11-01',
                 accountCode: '4010', memo: 'Monthly Bookkeeping — Growth Tier', amount: 450.00, status: 'Paid'
               },
               {
-                id: 'INV-L102', customer: 'Carl Haasper (B2B Subcontracting)', date: '2026-11-01', due: '2026-11-15',
+                id: 'INV-L102', customer: 'Apex CPA Partners (B2B Subcontracting)', date: '2026-11-01', due: '2026-11-15',
                 accountCode: '4020', memo: 'B2B Bookkeeping Subcontracting (18 hrs @ $80/hr)', amount: 1440.00, status: 'Open'
               }
             ],
             bills: [],
             receipts: [],
             closeChecklist: [
-              { id: 'lp-c1', task: 'Reconcile Northfield Savings Bank Operating (#7001)', done: true },
-              { id: 'lp-c2', task: 'Follow up on B2B subcontracting invoice with Carl Haasper', done: false }
+              { id: 'lp-c1', task: 'Reconcile Community First Operating Checking (#0071)', done: true },
+              { id: 'lp-c2', task: 'Follow up on B2B subcontracting invoice with Apex CPA Partners', done: false }
             ]
           }
         }
@@ -2553,8 +2553,8 @@
       const bankCode = document.getElementById('bankFeedAccountFilter').value || '1010';
       const today = getTodayIso();
       const samples = [
-        { payee: 'Northfield Savings Merchant Deposit', amount: 1420.00, type: 'received', suggestedAccount: '4010' },
-        { payee: 'Green Mountain Power Utility Draft', amount: 192.30, type: 'spent', suggestedAccount: '6400' },
+        { payee: 'Community First Merchant Deposit', amount: 1420.00, type: 'received', suggestedAccount: '4010' },
+        { payee: 'Valley Power Utility Auto-Draft', amount: 192.30, type: 'spent', suggestedAccount: '6400' },
         { payee: 'Office Supply & Postage Center', amount: 78.50, type: 'spent', suggestedAccount: '5010' }
       ];
       samples.forEach((s, idx) => {
@@ -2579,8 +2579,8 @@
       const csv = [
         'Date,Payee,Amount',
         `${today},"Square POS Settlement",1250.00`,
-        `${today},"Green Mountain Power",-185.40`,
-        `${today},"Aubuchon Hardware Supplies",-64.25`
+        `${today},"Valley Power Utility",-185.40`,
+        `${today},"Cornerstone Hardware Supply",-64.25`
       ].join('\n');
       downloadCsvFile('lewis_ledger_bank_template.csv', csv);
       showToast('Downloaded sample Bank CSV template', 'emerald');
@@ -2821,9 +2821,9 @@
     window.simulateAiReceiptScan = function() {
       const client = getActiveClient();
       const mockScans = [
-        { vendor: 'Aubuchon Hardware — Montpelier', amount: 142.85, accountCode: '5010', fileName: 'aubuchon_receipt_scan.jpg', notes: 'AI Extracted: Shop fasteners, safety gear & winter sealant' },
-        { vendor: 'Consolidated Communications Fiber', amount: 119.99, accountCode: '6400', fileName: 'consolidated_internet_nov.pdf', notes: 'AI Extracted: Business high-speed fiber internet monthly bill' },
-        { vendor: 'VistaPrint Small Business Marketing', amount: 215.00, accountCode: '6100', fileName: 'vistaprint_rackcards.pdf', notes: 'AI Extracted: Local trade referral postcards & brochures' }
+        { vendor: 'Cornerstone Hardware Supply', amount: 142.85, accountCode: '5010', fileName: 'cornerstone_hardware_scan.jpg', notes: 'AI Extracted: Shop fasteners, safety gear & winter sealant' },
+        { vendor: 'Metro Fiber Business Internet', amount: 119.99, accountCode: '6400', fileName: 'metro_fiber_internet_nov.pdf', notes: 'AI Extracted: Business high-speed fiber internet monthly bill' },
+        { vendor: 'BrightPrint Small Business Marketing', amount: 215.00, accountCode: '6100', fileName: 'brightprint_rackcards.pdf', notes: 'AI Extracted: Local trade referral postcards & brochures' }
       ];
       const pick = mockScans[Math.floor(Math.random() * mockScans.length)];
       client.receipts.unshift({
